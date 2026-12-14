@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quinn Leslie · Environmental Modelling</title>
+  <meta name="description" content="Quinn Leslie, MSc Environmental Modelling student at UCL. Spatial modelling, GIS and remote sensing of climate-driven landscape change.">
+  <meta property="og:title" content="Quinn Leslie · Environmental Modelling">
+  <meta property="og:description" content="MSc Environmental Modelling student at UCL. Spatial modelling, GIS and remote sensing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qc5h12.github.io/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav">
+      <a class="brand" href="#top">Quinn Leslie</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">MSc Environmental Modelling · University College London</p>
+      <h1>Quinn Leslie</h1>
+      <p class="lede">
+        I build quantitative spatial models of how landscapes respond to a changing climate,
+        from permafrost-controlled slope stability in Alaska to microclimate controls on
+        desert ecosystems. I'm developing my modelling and remote sensing skills at UCL,
+        after a BSc in Geography at the University of Southampton.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="https://github.com/qc5h12">GitHub</a>
+        <a class="btn" href="mailto:qwleslie@outlook.com">Email</a>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap section">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <figure>
+          <img src="assets/permafrost-slope-stability.jpg" width="883" height="872" loading="lazy"
+               alt="Map of the Alaska Range classifying terrain from very stable to unconditionally unstable by critical friction angle">
+          <figcaption>Critical friction angle classes across the study area (baseline).</figcaption>
+        </figure>
+        <div class="project-body">
+          <p class="meta">BSc dissertation · University of Southampton · 2025–26</p>
+          <h3>Modelling climate-driven changes in permafrost-controlled slope stability</h3>
+          <p>
+            Permafrost degradation destabilises slopes, but regional landslide susceptibility
+            models don't capture it. I built a regional thermo-hydro-mechanical (THM) model of
+            the Alaska Range, a choke point for Alaska's transport and oil infrastructure, by
+            adding thermal coupling to a deterministic infinite-slope model and running it under
+            RCP scenarios to 2049.
+          </p>
+          <ul class="findings">
+            <li>Permafrost suppresses unstable terrain from <strong>2.23%</strong> to <strong>0.53%</strong> of the area under the thermally weighted baseline.</li>
+            <li>High-probability permafrost area declines by <strong>over 80%</strong> under RCP8.5 by 2049.</li>
+            <li>All three RCP scenarios project instability rising to <strong>3.5–4.5%</strong> of the area.</li>
+            <li>Validated against a shallow landslide inventory (ROC <strong>AUC 0.61</strong>).</li>
+          </ul>
+          <p class="data">
+            Data: 5&nbsp;m IFSAR DTM, SSURGO soils, Geologic Map of Alaska, ESA Permafrost CCI
+            (active layer thickness), National Hydrologic Model recharge, Alaska Landslide Inventory.
+          </p>
+          <ul class="tags">
+            <li>ArcGIS Pro</li><li>Python</li><li>R</li><li>Infinite-slope model</li><li>D8 flow accumulation</li><li>Climate scenarios</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure>
+          <img src="assets/namib-activity.png" width="1628" height="808" loading="lazy"
+               alt="Box plots of invertebrate count per trap by biome, split into day and night, showing higher counts at night">
+          <figcaption>Invertebrate count per trap by biome, day vs night.</figcaption>
+        </figure>
+        <div class="project-body">
+          <p class="meta">Field research · Advanced Arid Environments field course, Namibia</p>
+          <h3>Microclimate drivers of invertebrate activity across Namib biomes</h3>
+          <p>
+            At the Gobabeb Namib Research Institute, where the sand sea, gravel plains and
+            Kuiseb riparian forest meet, I designed a multi-trap survey (baited pitfall and
+            malaise traps along cover-to-open transects) to test how microclimate shapes
+            invertebrate activity and diversity across habitats and the day/night cycle.
+          </p>
+          <ul class="findings">
+            <li><strong>Humidity</strong> and <strong>habitat identity</strong> were significant predictors of activity in a GLM.</li>
+            <li>Shannon diversity and taxon richness were significantly <strong>higher at night</strong>; Simpson's index was not.</li>
+            <li>Wind, temperature and radiation were collinear with the diel cycle, so they act as part of it rather than as independent controls.</li>
+            <li>Daytime-only sampling is likely to underestimate activity and diversity in arid systems.</li>
+          </ul>
+          <ul class="tags">
+            <li>Field sampling</li><li>R</li><li>GLMs</li><li>Diversity indices</li><li>Experimental design</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" class="wrap section">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <div class="when">2026 – 2028</div>
+          <div>
+            <h3>MSc Environmental Modelling (part time)</h3>
+            <p class="org">University College London</p>
+            <p>Modules include Scientific Computing and Models in Environmental Science.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">2022 – 2026</div>
+          <div>
+            <h3>BSc Geography (Hons), 2:1</h3>
+            <p class="org">University of Southampton</p>
+            <p>Dissertation (68), Advanced GIS (70): multi-criteria evaluation for commercial forestry siting in QGIS,
+               Advanced Arid Environments field course in Namibia (72).</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">2022</div>
+          <div>
+            <h3>A Levels: Chemistry (A), Computer Science (A), Geography (A)</h3>
+            <p class="org">Trinity School Sixth Form, Newbury</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" class="wrap section">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Programming</h3>
+          <ul class="tags"><li>Python</li><li>R</li><li>Excel</li></ul>
+        </div>
+        <div>
+          <h3>GIS &amp; remote sensing</h3>
+          <ul class="tags"><li>ArcGIS Pro</li><li>QGIS</li><li>ENVI</li><li>Google Earth Engine</li></ul>
+        </div>
+        <div>
+          <h3>Methods</h3>
+          <ul class="tags"><li>Physically based modelling</li><li>Raster &amp; terrain analysis</li><li>Multi-criteria evaluation</li><li>Statistical modelling</li><li>Field data collection</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2>Beyond the degree</h2>
+      <ul class="plain">
+        <li><strong>Committee member</strong>, University of Southampton Caving Club (2024–26)</li>
+        <li><strong>Peer mentor</strong>, Trinity School, Newbury (2018–22)</li>
+        <li>County-level winner with an interscholastic geography team</li>
+        <li>Emergency &amp; forestry first aid (2024) · Fire warden (2025)</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="wrap section contact">
+      <h2>Get in touch</h2>
+      <p>I'm interested in research and roles in environmental modelling, remote sensing and geohazards.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:qwleslie@outlook.com">qwleslie@outlook.com</a>
+        <a class="btn" href="https://github.com/qc5h12">github.com/qc5h12</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Quinn Leslie</p>
+  </footer>
+</body>
+</html>
