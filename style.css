@@ -107,3 +107,37 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 }
 
 .project-links { margin-top: 1rem; }
+
+/* Projects index and detail pages */
+.page-head { padding: 64px 24px 32px; }
+.page-head h1 { font-size: clamp(32px, 5vw, 46px); }
+.breadcrumb { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+.breadcrumb a { color: var(--muted); }
+
+.project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; padding: 0; list-style: none; margin: 0; }
+.project-tile {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; color: var(--text); text-decoration: none;
+}
+.project-tile:hover { border-color: var(--accent); }
+.project-tile img { aspect-ratio: 16 / 10; object-fit: contain; width: 100%; background: #fff; border-bottom: 1px solid var(--line); }
+.project-tile .tile-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.project-tile p { margin: 0; color: var(--muted); font-size: 15px; }
+.project-tile .more { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 15px; }
+
+.article { max-width: 760px; }
+.article h2 { margin-top: 8px; }
+.article h3 { margin-top: 24px; }
+.article figure { margin: 28px 0; }
+.article figure img { border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin: 0 0 8px; }
+.summary .findings { margin: 8px 0 0; }
+.table-scroll { overflow-x: auto; margin: 16px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+td.num, th.num { text-align: right; }
+.caption { font-size: 13px; color: var(--muted); margin: 0 0 24px; }
+.refs { font-size: 14px; color: var(--muted); padding-left: 20px; }
+.refs li { margin-bottom: 6px; }

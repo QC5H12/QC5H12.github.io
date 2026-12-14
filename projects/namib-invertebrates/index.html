@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microclimate drivers of invertebrate activity in the Namib · Quinn Leslie</title>
+  <meta name="description" content="A multi-trap field study at Gobabeb, Namibia, of how humidity, habitat and the day/night cycle shape invertebrate activity and diversity.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav">
+      <a class="brand" href="../../">Quinn Leslie</a>
+      <ul>
+        <li><a href="../">Projects</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head wrap">
+      <p class="breadcrumb"><a href="../">Projects</a> / Namib invertebrates</p>
+      <p class="eyebrow">Field research · Advanced Arid Environments field course</p>
+      <h1>Microclimate drivers of invertebrate activity across Namib biomes</h1>
+      <p class="lede">A multi-trap assessment at the Gobabeb Namib Research Institute, Namibia, where the sand sea, gravel plains and Kuiseb riparian forest meet.</p>
+      <ul class="tags">
+        <li>Field sampling</li><li>Experimental design</li><li>R</li><li>Negative binomial GLM</li><li>vegan</li><li>Diversity indices</li><li>Non-parametric tests</li>
+      </ul>
+    </section>
+
+    <section class="wrap section">
+      <div class="article">
+        <div class="summary">
+          <h3>Key findings</h3>
+          <ul class="findings">
+            <li><strong>Humidity</strong> and <strong>habitat identity</strong> were the significant predictors of activity in a negative binomial GLM. A one standard deviation rise in humidity roughly <strong>doubled</strong> catches.</li>
+            <li>Shannon diversity and taxon richness were significantly <strong>higher at night</strong>, but Simpson's index was not. More taxa are active at night, while the dominant taxa are active around the clock.</li>
+            <li>Wind, air temperature and solar radiation were collinear with the day/night cycle, so they behave as parts of it rather than as independent controls.</li>
+            <li>Daytime-only sampling is likely to underestimate invertebrate activity and diversity in arid systems.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="article">
+        <h2>Why it matters</h2>
+        <p>Invertebrates make up most of the world's terrestrial animal biomass and diversity, yet they are sampled far less than vertebrates. Trap catches measure <em>activity</em> as much as abundance, and small-scale conditions such as temperature, humidity, wind and light are a major source of variance. Most studies treat these as nuisance variables. This study made them the object of study, asking how microclimate modulates apparent activity across habitats, the day/night cycle and trap methods.</p>
+        <p>The study asked two questions:</p>
+        <ul class="plain">
+          <li>Do environmental conditions control overall activity-density?</li>
+          <li>Do environmental conditions predict alpha diversity (Shannon, Simpson and richness)?</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Study site</h2>
+        <p>Gobabeb sits where three distinct biomes meet: the Namib Sand Sea to the south, the gravel plains to the north, and the woodland of the ephemeral Kuiseb River between them. It is the driest part of the Central Namib, with 5–18 mm of rain a year and around 103 mm of fog precipitation, so it allows contrasting habitats to be compared under the same climate and logistics.</p>
+        <ul class="plain">
+          <li><strong>Gravel plains:</strong> gently rolling gravel over a gypsum crust, with perennial shrubs and ephemeral grasses. Arthropods shelter in cracks, under stones and in burrows.</li>
+          <li><strong>Sand sea:</strong> fine dune sand with sparse <em>Stipagrostis</em> grass and !Nara melon shrubs, with invertebrates (especially ants) clustered around vegetation.</li>
+          <li><strong>Riparian forest:</strong> <em>Acacia erioloba</em> and <em>Euclea pseudebenus</em> over silty sand, with around two orders of magnitude more detritus than the other habitats.</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Methods</h2>
+        <h3>Trap design</h3>
+        <p>Each habitat had three sites in a line about 10 m apart, running from cover (a rock, bush or tree) out into the open to capture the cover-to-open gradient. Each site had four pitfall traps (10 cm across, 15 cm deep, flush with the ground), each baited differently: unbaited water with detergent, unbaited ethanol, banana with ethanol, and peanut butter with ethanol. One banana-baited malaise trap per habitat, set across the flight path, sampled flying insects.</p>
+        <figure>
+          <img src="../../assets/namib-trap-layout.png" width="788" height="425" loading="lazy"
+               alt="Diagram of three columns of four pitfall traps spaced 10 m apart running away from cover, each column with unbaited water, unbaited ethanol, banana and peanut butter traps">
+          <figcaption>Pitfall layout in each habitat: four bait types at each of three distances from cover.</figcaption>
+        </figure>
+        <p>Traps were reset at dawn (6–8 am) and dusk (5–7 pm) to separate the diurnal (~11 h) and nocturnal (~13 h) periods, giving 72 pitfall samples. Specimens were sorted under a microscope and identified to family (insects) or order (other invertebrates), with morphospecies used where species could not be named.</p>
+
+        <h3>Environmental data</h3>
+        <p>Air temperature, relative humidity, wind speed and direction, and solar exposure came from the Gobabeb weather station, within 500 m of every site. Soil moisture varies much more locally, so it was measured with a probe at each location at the start and end of each period.</p>
+
+        <h3>Analysis</h3>
+        <p>All analysis was done in R (<code>vegan</code>, <code>car</code>, <code>corrplot</code>).</p>
+        <ul class="plain">
+          <li>Predictors were standardised to z-scores. Spearman correlations screened them for collinearity, excluding any pair with |ρ| &gt; 0.8.</li>
+          <li>Catch variance far exceeded the mean, so counts were modelled with a <strong>negative binomial GLM</strong> rather than a Poisson model.</li>
+          <li>Kruskal–Wallis tests (with Dunn's post-hoc test) compared habitats, and Mann–Whitney U tests compared day with night.</li>
+          <li>Shannon, Simpson and richness were calculated with <code>vegan::diversity</code> by site, biome and period.</li>
+        </ul>
+        <p>The sand sea lacked enough daytime samples, so it was left out of the environmental analysis to avoid biasing it towards one time period.</p>
+
+        <h2 style="margin-top:40px">Results</h2>
+        <h3>Activity by habitat and time</h3>
+        <figure>
+          <img src="../../assets/namib-activity.png" width="1628" height="808" loading="lazy"
+               alt="Box plots of invertebrate count per trap by biome, split into day and night">
+          <figcaption>Catch per trap by biome and period.</figcaption>
+        </figure>
+        <p>Median catches were low in both habitats (about 1 per trap), and means were consistently higher, a sign of a few very large catches. Wind was almost still in the riparian forest by day (0.01 m/s) against 2.66 m/s on the gravel plains. Humidity was higher at night in both habitats, and soil moisture was about five times higher in the riparian forest (~730 mV against ~146 mV).</p>
+
+        <h3>What predicts activity</h3>
+        <p>No single environmental variable correlated with trap count. The GLM, which accounts for habitat and time together, did find effects:</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Term</th><th class="num">Rate ratio</th><th class="num">95% CI</th><th class="num">p</th></tr></thead>
+            <tbody>
+              <tr><td>Gravel plains (vs reference)</td><td class="num">15.3</td><td class="num">3.1–76.8</td><td class="num">&lt;0.001</td></tr>
+              <tr><td>Riparian forest (vs reference)</td><td class="num">41.1</td><td class="num">1.3–1320</td><td class="num">0.043</td></tr>
+              <tr><td>Night (vs day)</td><td class="num">0.62</td><td class="num">0.33–1.15</td><td class="num">0.134</td></tr>
+              <tr><td>Humidity (per SD)</td><td class="num">2.04</td><td class="num">1.26–3.32</td><td class="num">0.004</td></tr>
+              <tr><td>Soil moisture (per SD)</td><td class="num">0.60</td><td class="num">0.14–2.46</td><td class="num">0.486</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Negative binomial GLM of catch per trap: exponentiated coefficients with 95% confidence intervals.</p>
+        <p>Humidity was the only significant environmental predictor. Habitat stayed significant even after the measured conditions were accounted for, which points to unmeasured habitat traits such as vegetation structure, detritus or proximity to the Kuiseb aquifer. The very wide riparian forest interval reflects a few ant-dominated traps with more than 100 individuals.</p>
+
+        <h3>Diversity: day vs night</h3>
+        <figure>
+          <img src="../../assets/namib-diversity.png" width="1222" height="1090" loading="lazy"
+               alt="Box plots of Shannon index, species richness and Simpson index by biome, day and night, with night higher for Shannon and richness">
+          <figcaption>Shannon, richness and Simpson indices by biome (g = gravel plains, r = riparian forest) and period.</figcaption>
+        </figure>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Index</th><th class="num">Between biomes (Kruskal–Wallis p)</th><th class="num">Day vs night (Mann–Whitney p)</th></tr></thead>
+            <tbody>
+              <tr><td>Shannon</td><td class="num">0.172</td><td class="num"><strong>0.050</strong></td></tr>
+              <tr><td>Richness</td><td class="num">0.140</td><td class="num"><strong>0.020</strong></td></tr>
+              <tr><td>Simpson</td><td class="num">0.172</td><td class="num">0.105</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Diversity did not differ between habitats, but richness and Shannon diversity were significantly higher at night. Simpson's index, which is dominated by common taxa, was not. More taxa come out at night, while the dominant ones are active regardless of the time.</p>
+
+        <h3>Distance from cover</h3>
+        <figure>
+          <img src="../../assets/namib-cover-distance.png" width="1628" height="808" loading="lazy"
+               alt="Box plots of count per trap at 0, 5 and 10 m from cover in each biome, with similar medians">
+          <figcaption>Catch per trap by distance from cover. There is no consistent gradient in either biome.</figcaption>
+        </figure>
+        <p>Median catches were 1–2 at every distance, with no trend from cover to open ground. The shade gradients that matter to invertebrates are probably centimetres wide, not metres.</p>
+
+        <h2 style="margin-top:40px">Interpretation</h2>
+        <p>Short-term invertebrate activity in the Namib is modulated mainly by the diel cycle and humidity, while habitat identity sets the baseline activity level. This fits physiological expectations: low humidity drives water loss, and nocturnal activity is a well-documented way to avoid desiccation. In practice, the result also matters for survey design. Studies that sample only by day are likely to underestimate both activity and diversity.</p>
+
+        <h2 style="margin-top:40px">Limitations and what I'd do next</h2>
+        <ul class="plain">
+          <li><strong>Microclimate resolution:</strong> one central weather station gave no within-habitat variation, which ruled out trap-level correlation. Site-level loggers would fix this.</li>
+          <li><strong>No bedding-in period:</strong> the traps over-represent ants (Formicidae), and some held more than 100 individuals.</li>
+          <li><strong>Short campaign:</strong> a single day/night cycle per habitat (n = 18 for the environmental analysis) limits statistical power and leaves out seasonal variation.</li>
+          <li><strong>Trap bias:</strong> white pitfalls and bait choice favour some taxa (e.g. ants, beetles and flies) over others (e.g. isopods).</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Selected references</h2>
+        <ul class="refs">
+          <li>Henschel, J. et al. (2003) The surface-dwelling arthropod fauna of Gobabeb with a description of the long-term pitfall trapping project. <em>Journal Namibia Scientific Society</em>, 51, 65–92.</li>
+          <li>Holm, E. and Edney, E.B. (1973) Daily activity of Namib Desert arthropods in relation to climate. <em>Ecology</em>, 54(1), 45–56. <a href="https://doi.org/10.2307/1934373">doi:10.2307/1934373</a></li>
+          <li>Greenslade, P.J.M. (1973) Sampling ants with pitfall traps: digging-in effects. <em>Insectes Sociaux</em>, 20(4), 343–353. <a href="https://doi.org/10.1007/BF02226087">doi:10.1007/BF02226087</a></li>
+          <li>Henderson, P.A. and Southwood, T.R.E. (2000) <em>Ecological Methods</em>. Blackwell.</li>
+          <li>Picker, M. (2002) <em>A Field Guide to Insects of South Africa</em>. Cape Town: Struik.</li>
+        </ul>
+
+        <p style="margin-top:40px"><a class="btn" href="../">← All projects</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Quinn Leslie</p>
+  </footer>
+</body>
+</html>
