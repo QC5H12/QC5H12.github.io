@@ -105,3 +105,5 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
   .timeline > li { grid-template-columns: 1fr; gap: 4px; }
   .skills { grid-template-columns: 1fr; }
 }
+
+.project-links { margin-top: 1rem; }
