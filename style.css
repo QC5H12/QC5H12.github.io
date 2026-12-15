@@ -141,3 +141,7 @@ td.num, th.num { text-align: right; }
 .caption { font-size: 13px; color: var(--muted); margin: 0 0 24px; }
 .refs { font-size: 14px; color: var(--muted); padding-left: 20px; }
 .refs li { margin-bottom: 6px; }
+
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+.figure-pair img { width: 100%; height: auto; }
+@media (max-width: 600px) { .figure-pair { grid-template-columns: 1fr; } }

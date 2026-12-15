@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelling the Mongol Els dunefield · Quinn Leslie</title>
+  <meta name="description" content="Dune morphology analysis and cellular automaton modelling of the Mongol Els, western Mongolia, testing how much topography controls dune form.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav">
+      <a class="brand" href="../../">Quinn Leslie</a>
+      <ul>
+        <li><a href="../">Projects</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head wrap">
+      <p class="breadcrumb"><a href="../">Projects</a> / Mongol Els dunes</p>
+      <p class="eyebrow">Geomorphology &amp; modelling · University of Southampton · 2025</p>
+      <h1>Mongol Els: morphology and modelling of a complex dunefield in western Mongolia</h1>
+      <p class="lede">Mongolia's largest continuous dunefield forms transverse dunes under winds that should not produce them. I combined terrain, satellite and wind data with a cellular automaton dune model to ask what the dunes would look like without the influence of topography.</p>
+      <ul class="tags">
+        <li>MATLAB</li><li>DECAL cellular automaton</li><li>ArcGIS Pro</li><li>Landsat 8–9 NDVI</li><li>SRTM DEM</li><li>Wind regime analysis</li><li>Aeolian geomorphology</li>
+      </ul>
+    </section>
+
+    <section class="wrap section">
+      <div class="article">
+        <div class="summary">
+          <h3>Key findings</h3>
+          <ul class="findings">
+            <li>The Mongol Els is <strong>~75% transverse</strong> or compound transverse dunes, yet the local winds are <strong>bimodal</strong>, with seasonal directions 140–170° apart. That wind regime would not normally produce transverse dunes.</li>
+            <li>The Zavkhan river and relict valleys explain the mismatch: the river caps the dunefield to the north and east and carries sand back to its western source, holding the system in a stable fluvial–aeolian loop.</li>
+            <li>With topography removed, the model turned calibrated transverse dunes into <strong>oblique, near-symmetrical ridges</strong> about 15° off the original crestline that kept growing but barely migrated.</li>
+            <li>This "flip-flopping" dune is physically implausible, so the true flat-bed form is more likely a <strong>star or dome dune</strong>. Either way, topography is the dominant control on the real dunefield.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="article">
+        <h2>Study area</h2>
+        <p>The Mongol Els ("Mongolian sands") covers about 7,019 km² of the Great Lakes Basin in western Mongolia, an endorheic basin framed by the Khankhukhii, Khangai and Altai ranges. The climate is arid to semi-arid, with around 100 mm of precipitation a year (1980–2016) and temperatures from −20 °C to 20 °C.</p>
+        <p>The dunefield runs more than 260 km east-south-east from its source at the Khar Nuur and Durgun Nuur lakes, climbing over 800 m along the way. It is bounded by the Khangai mountains to the east and the Zavkhan river to the north. The basin's lakes are remnants of Quaternary palaeolakes that stood up to 130 m above today's levels during deglaciation (17.6–15.5 ka). As they dried, they exposed the fluvial and lacustrine sediment that now feeds the dunes.</p>
+
+        <h2 style="margin-top:40px">Dune morphology</h2>
+        <p>About 60% of the dunefield is transverse dunes and a further 15% compound transverse, concentrated in the main body. Transverse dunes need a large sediment budget, which fits the up to 100 m of sand in the eastern section. About 57% of the field is active, mostly the transverse dunes.</p>
+        <p>The dune forms suggest a single dominant WNW–ESE wind. Measured winds disagree: they are bimodal, with the strongest winds (&gt;8 m/s) blowing south-east and a secondary NNW component. The contradiction points to local topography. The Zavkhan Gol stops the dunes advancing north-east and moves aeolian sediment back west to the source, while sand has diverted the river and filled its relict valleys. The deepest sand lies in one of those valleys. That loop keeps the field supplied even in arid phases, when erosion in the surrounding mountains slows.</p>
+        <p>The one part of the Mongol Els not confined by valleys, east of the Zavkhan, is dominated by complex and star dunes. That is what a multi-directional wind regime would be expected to build, which supports topography as the limiting factor elsewhere.</p>
+
+        <h2 style="margin-top:40px">Methods</h2>
+        <h3>The model</h3>
+        <p>I used DECAL (Nield &amp; Baas, 2008), an adaptation of Werner's (1995) cellular automaton, in MATLAB. It moves slabs of sand across a grid and makes deposition depend on the sand already present and on the lee shadow behind dunes (15° for flow separation and 30–35° for avalanching). The model can't represent underlying topography, so the aim was not to reproduce the Mongol Els. Instead, it was to set up the real wind, sediment and vegetation conditions on a flat bed, and compare the result with the real dunes to isolate the effect of topography.</p>
+
+        <h3>Wind regime</h3>
+        <p>Quarterly wind roses were reduced to four resultant directions. No grain size data exist for the Mongol Els, so I used the Tsetseg Nuur basin as an analogue: it is supplied by similar fluvial and glacial systems and is mostly fine sand (0.06–0.6 mm). Using threshold shear velocities for saltation, I discarded winds below 1 m/s.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Season</th><th class="num">Resultant direction</th></tr></thead>
+            <tbody>
+              <tr><td>March–May</td><td class="num">130°</td></tr>
+              <tr><td>June–August</td><td class="num">135°</td></tr>
+              <tr><td>September–November</td><td class="num">320°</td></tr>
+              <tr><td>December–February</td><td class="num">345°</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Seasonal resultant wind directions above the saltation threshold. The model grid was rotated to each in turn.</p>
+        <p>Wind speed was represented through the mean slab transport length, following Nield &amp; Baas, rather than by simply scaling path length with speed, which would stretch dune features instead of increasing dune-forming interactions.</p>
+
+        <h3>Vegetation</h3>
+        <figure>
+          <img src="../../assets/mongol-ndvi.jpg" width="1190" height="838" loading="lazy"
+               alt="NDVI map of the Khar Nuur basin with the Mongol Els dunefields outlined in black, showing mostly low NDVI over the dunes">
+          <figcaption>NDVI over the Khar Nuur basin from Landsat 8–9, with the contiguous dunefields outlined.</figcaption>
+        </figure>
+        <p>In DECAL, vegetation lowers the probability of both erosion and deposition. I derived NDVI from Landsat 8–9 as a route to plant area index and frontal area index. Shrubs and grasses do grow at the base of the dunes and probably anchor them. However, NDVI values over the dunes are so low that any derived index would carry a large error, and published NDVI-to-FAI methods are calibrated for dense vegetation. Vegetation was therefore left as an acknowledged uncertainty rather than forced into the model.</p>
+
+        <h3>Calibrating sediment supply to real dune shape</h3>
+        <p>Model slabs don't correspond to a real volume of sand, so instead of entering a sediment quantity, I calibrated the starting dunes to the real dunes' shape. Three SRTM elevation profiles along the transport direction gave mean stoss and lee slope lengths of 885 m and 590 m and a mean height of 80 m, a length-to-height ratio of 7.2–11.1.</p>
+        <figure>
+          <img src="../../assets/mongol-transects.png" width="960" height="578" loading="lazy"
+               alt="Three elevation profiles about 8 km long across the central Mongol Els, each showing repeating dune crests of roughly 50 to 100 m relief">
+          <figcaption>Elevation transects along the transport direction (ESE) through the central dunes, from the SRTM 1 arc-second DEM.</figcaption>
+        </figure>
+        <figure>
+          <div class="figure-pair">
+            <img src="../../assets/mongol-calibrated-plan.png" width="744" height="750" loading="lazy"
+                 alt="Plan view of the model grid showing regular parallel transverse dune ridges">
+            <img src="../../assets/mongol-calibrated-profile.png" width="1010" height="786" loading="lazy"
+                 alt="Model transect showing regularly spaced dune crests about 2 to 2.5 m high">
+          </div>
+          <figcaption>The calibrated unidirectional baseline: transverse dunes with crest length-to-height ratios of 4.5–7.</figcaption>
+        </figure>
+        <p>The four seasonal directions were then applied in turn, five iterations each, and repeated until the number of interactions levelled off.</p>
+
+        <h2 style="margin-top:40px">Results</h2>
+        <figure>
+          <div class="figure-pair">
+            <img src="../../assets/mongol-model-500.jpg" width="1008" height="807" loading="lazy"
+                 alt="Plan view of the model after 500 iterations showing many oblique dune ridges">
+            <img src="../../assets/mongol-model-2000.jpg" width="994" height="790" loading="lazy"
+                 alt="Plan view of the model after 2000 iterations showing fewer, larger oblique ridges">
+          </div>
+          <figcaption>The dunes under seasonal winds after 4 cycles (500 iterations, left) and 16 cycles (2,000 iterations, right).</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/mongol-model-profile.png" width="1022" height="808" loading="lazy" style="max-width:560px"
+               alt="Model transect showing four to five larger, near-symmetrical dunes up to 4.4 m high">
+          <figcaption>Transect through the modelled dunes. They are taller and more symmetrical than the baseline.</figcaption>
+        </figure>
+        <ul class="plain">
+          <li><strong>Form:</strong> the dunes became oblique linear ridges, offset about 15° from the original transverse crests. Lehmkuhl et al. (2024) expected longitudinal dunes, but a divergence angle of 140–170° is well beyond the ~120° that favours linear dunes (Parteli et al., 2009).</li>
+          <li><strong>Growth:</strong> the ridges merged and grew over time, behaviour more typical of longitudinal dunes, helped by the nearly opposite seasonal winds.</li>
+          <li><strong>Symmetry:</strong> profiles across the crests became near-symmetrical, with a stoss-to-lee length ratio of about 7:10.</li>
+          <li><strong>Migration:</strong> with nearly opposing winds the dunes barely moved, drifting slowly in the direction of the slight imbalance, which is also what produced the obliqueness.</li>
+          <li><strong>Shape:</strong> the length-to-height ratio held at about 5:1, close to the baseline.</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Discussion</h2>
+        <p>The modelled dune "flip-flops": as the winds reverse, its stoss and lee slopes swap, so it behaves as a transverse dune that accretes like a linear one. A real dune under this regime would not be stable and would not grow into a linear ridge of this size, so the result is most likely an artefact of the model. Two physically plausible alternatives remain:</p>
+        <ul class="plain">
+          <li><strong>Star dunes:</strong> averaging the wind into three-month resultants may have hidden a genuinely multi-directional regime, and the basin's large sediment supply would allow star dunes to form (Lancaster, 1989). Large star dunes do occur on the south-eastern edge of the Mongol Els.</li>
+          <li><strong>Dome dunes:</strong> reversing winds can degrade slip faces into domes (Goudie et al., 2021). The model's drift towards symmetrical forms with atypical slope angles fits this, although DECAL may not be able to represent domes directly.</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Conclusion</h2>
+        <p>The model could not produce a physically realistic flat-bed dune, but every plausible outcome differs sharply from the real Mongol Els. Topography, through the Zavkhan river and its relict valleys, is the dominant control on the dunefield's form.</p>
+
+        <h2 style="margin-top:40px">Limitations and what I'd do next</h2>
+        <ul class="plain">
+          <li><strong>Wind averaging:</strong> four seasonal resultants smooth out short multi-directional events. Running the model from hourly or daily wind records would test the star dune hypothesis.</li>
+          <li><strong>No topography in the model:</strong> a model that supports a non-flat bed and a river boundary could reproduce the real dunes directly instead of by contrast.</li>
+          <li><strong>Analogue grain size:</strong> grain size came from a neighbouring basin. Field samples from the Mongol Els would firm up the saltation threshold.</li>
+          <li><strong>Vegetation:</strong> NDVI is too low here to derive frontal area reliably. Field vegetation surveys would allow it to be included.</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Selected references</h2>
+        <ul class="refs">
+          <li>Lehmkuhl, F. et al. (2024) Aeolian sediments in western Mongolia: distribution and (palaeo)climatic implications. <em>Geomorphology</em>, 465, 109407. <a href="https://doi.org/10.1016/j.geomorph.2024.109407">doi:10.1016/j.geomorph.2024.109407</a></li>
+          <li>Stolz, C. et al. (2012) Reconstructing fluvial, lacustrine and aeolian process dynamics in western Mongolia. <em>Zeitschrift für Geomorphologie</em>, 56(3), 267–300. <a href="https://doi.org/10.1127/0372-8854/2012/0078">doi:10.1127/0372-8854/2012/0078</a></li>
+          <li>Nield, J.M. and Baas, A.C.W. (2008) Investigating parabolic and nebkha dune formation using a cellular automaton modelling approach. <em>Earth Surface Processes and Landforms</em>, 33(5), 724–740. <a href="https://doi.org/10.1002/esp.1571">doi:10.1002/esp.1571</a></li>
+          <li>Werner, B.T. (1995) Eolian dunes: computer simulations and attractor interpretation. <em>Geology</em>, 23(12), 1107–1110. <a href="https://doi.org/10.1130/0091-7613(1995)023%3C1107:EDCSAA%3E2.3.CO;2">doi:10.1130/0091-7613(1995)023&lt;1107:EDCSAA&gt;2.3.CO;2</a></li>
+          <li>Parteli, E.J.R. et al. (2009) Dune formation under bimodal winds. <em>PNAS</em>, 106(52), 22085–22089. <a href="https://doi.org/10.1073/pnas.0808646106">doi:10.1073/pnas.0808646106</a></li>
+          <li>Klinge, M. et al. (2017) Implications of (reworked) aeolian sediments and paleosols for Holocene environmental change in western Mongolia. <em>Geomorphology</em>, 292, 59–71. <a href="https://doi.org/10.1016/j.geomorph.2017.04.027">doi:10.1016/j.geomorph.2017.04.027</a></li>
+          <li>Lancaster, N. (1989) Star dunes. <em>Progress in Physical Geography</em>, 13(1), 67–91. <a href="https://doi.org/10.1177/030913338901300105">doi:10.1177/030913338901300105</a></li>
+          <li>Goudie, A.S., Goudie, A.M. and Viles, H.A. (2021) Dome dunes: distribution and morphology. <em>Aeolian Research</em>, 51, 100713. <a href="https://doi.org/10.1016/j.aeolia.2021.100713">doi:10.1016/j.aeolia.2021.100713</a></li>
+          <li>Wasson, R.J. and Hyde, R. (1983) Factors determining desert dune type. <em>Nature</em>, 304, 337–339. <a href="https://doi.org/10.1038/304337a0">doi:10.1038/304337a0</a></li>
+          <li>EROS Center (2017) Shuttle Radar Topography Mission (SRTM) 1 Arc-Second Global. U.S. Geological Survey. <a href="https://doi.org/10.5066/F7PR7TFT">doi:10.5066/F7PR7TFT</a></li>
+        </ul>
+
+        <p style="margin-top:40px"><a class="btn" href="../">← All projects</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Quinn Leslie</p>
+  </footer>
+</body>
+</html>
