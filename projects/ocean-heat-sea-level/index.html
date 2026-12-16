@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocean heat uptake and sea-level rise under SSP5-8.5 · Quinn Leslie</title>
+  <meta name="description" content="A two-layer ocean energy balance model, calibrated to HadCRUT5, testing how ocean diffusivity shapes climate sensitivity, future warming and thermal sea-level rise, with a Netherlands exposure map.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav">
+      <a class="brand" href="../../">Quinn Leslie</a>
+      <ul>
+        <li><a href="../">Projects</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head wrap">
+      <p class="breadcrumb"><a href="../">Projects</a> / Ocean heat and sea level</p>
+      <p class="eyebrow">Group project with Monty Brintworth · GEOG0109 · UCL MSc Environmental Modelling · 2026</p>
+      <h1>Thermal dynamics of the ocean and its impact on sea-level rise under SSP5-8.5</h1>
+      <p class="lede">More than 90% of the excess heat from anthropogenic climate change has gone into the ocean. How fast that heat is mixed down into the deep ocean controls both how quickly the surface warms and how much the ocean expands. We built a two-layer ocean energy balance model in Python to test how much that mixing matters for climate sensitivity, future warming and thermal sea-level rise.</p>
+      <ul class="tags">
+        <li>Python</li><li>NumPy &amp; pandas</li><li>xarray</li><li>Energy balance model</li><li>Model calibration</li><li>Google Earth Engine</li><li>rasterio</li><li>SSP scenarios</li>
+      </ul>
+    </section>
+
+    <section class="wrap section">
+      <div class="article">
+        <div class="summary">
+          <h3>Key findings</h3>
+          <ul class="findings">
+            <li>Past temperatures <strong>cannot separate ocean mixing from climate sensitivity</strong>. Every diffusivity from 0.2 to 2.0 cm²/s fits HadCRUT5 equally well, as long as it is paired with its own climate sensitivity (ECS 2.25–4.65 K).</li>
+            <li>That choice changes surface warming by only <strong>about 0.25 K</strong> by 2100 under SSP5-8.5, but about 0.5 K under SSP1-1.9, where the deep ocean has time to catch up.</li>
+            <li>It nearly <strong>triples</strong> thermal sea-level rise under SSP5-8.5, from 16 to 46 cm, with the deep ocean's share rising from <strong>36% to 77%</strong>.</li>
+            <li>Constraining future sea-level rise needs direct observations of ocean heat uptake, not just surface temperature.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="article">
+        <h2>Why deep ocean uptake matters</h2>
+        <p>Heat enters the upper ocean first and is then carried into deeper layers, where it can be stored for centuries. That has two effects. It slows surface warming by moving heat away from the atmosphere, and it raises sea level as the water warms and expands.</p>
+        <p>Both effects depend on two of the least certain numbers in climate science. Ocean diffusivity (κ) stands in for the many small-scale processes that mix heat downward, and published values span roughly 0.2–2 cm²/s. Equilibrium climate sensitivity (ECS), the long-term warming from a doubling of CO₂, has an IPCC AR6 likely range of 2.5–4 K. The two interact: more mixing hides more heat at depth, which changes the ECS needed to explain the warming we've seen.</p>
+        <h3>Research questions</h3>
+        <ul class="plain">
+          <li>How important is ocean diffusivity (κ) in determining climate sensitivity and future surface warming?</li>
+          <li>What role does deep-ocean heat uptake play in future sea-level rise under SSP5-8.5?</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Methods</h2>
+        <h3>The two-layer model</h3>
+        <p>The model has two stores: a 100 m upper ocean layer, coupled to the atmosphere, and a 900 m deep layer below it. Each year, effective radiative forcing <em>F</em> heats the upper layer, the climate feedback <em>αT<sub>u</sub></em> releases heat back to space, and mixing passes heat down in proportion to the temperature difference between the layers:</p>
+        <div class="table-scroll">
+          <table>
+            <tbody>
+              <tr><td>Upper ocean</td><td><em>C<sub>u</sub></em> d<em>T<sub>u</sub></em>/d<em>t</em> = <em>F</em> + <em>αT<sub>u</sub></em> − <em>γ</em>(<em>T<sub>u</sub></em> − <em>T<sub>d</sub></em>)</td></tr>
+              <tr><td>Deep ocean</td><td><em>C<sub>d</sub></em> d<em>T<sub>d</sub></em>/d<em>t</em> = <em>γ</em>(<em>T<sub>u</sub></em> − <em>T<sub>d</sub></em>)</td></tr>
+              <tr><td>Heat exchange</td><td><em>γ</em> = 2<em>κρc<sub>p</sub></em> / (<em>h<sub>u</sub></em> + <em>h<sub>d</sub></em>)</td></tr>
+              <tr><td>Feedback</td><td><em>α</em> = −<em>F</em><sub>2×</sub> / ECS, with <em>F</em><sub>2×</sub> = 3.93 W/m²</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Heat capacities come from layer depth, seawater density (1027 kg/m³) and specific heat (4218 J/kg/K). The model steps forward one year at a time from 1850.</p>
+        <p>Forcing comes from the IPCC AR6 effective radiative forcing time series, using the SSP2-4.5 historical record to 2025 and each SSP to 2100. Running the model on individual forcing components also let us attribute warming, for example +1.06 K from CO₂ and −0.48 K from aerosols by 2025.</p>
+
+        <h3>Calibration and validation</h3>
+        <p>Rather than choosing ECS ourselves, we let the observations decide. For each κ, we ran the model across ECS values from 1.5 to 8 K and compared it with HadCRUT5 global temperatures (re-baselined to 1850–1900) over 1850–1960. The best ECS is the one with the lowest root mean square error. We held back 1961–2025 to test the fit on years the model had not seen.</p>
+        <p>For κ = 0.5 cm²/s, a value between thermocline measurements (~0.1 cm²/s) and the ~1 cm²/s that Munk's classic estimate needs for the deep ocean, the best ECS is <strong>2.55 K</strong>.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Period</th><th class="num">RMSE</th><th class="num">R²</th><th class="num">Bias</th></tr></thead>
+            <tbody>
+              <tr><td>Calibration, 1850–1960</td><td class="num">0.119 K</td><td class="num">0.51</td><td class="num">+0.02 K</td></tr>
+              <tr><td>Validation, 1961–2025</td><td class="num">0.158 K</td><td class="num">0.81</td><td class="num">−0.12 K</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Fit for κ = 0.5 cm²/s and ECS = 2.55 K. Against an independent record (GISTEMP, 1880–2025) the same run gives RMSE 0.134 K and R² 0.89.</p>
+        <figure>
+          <img src="../../assets/ocean-calibration-ecs.png" width="900" height="500" loading="lazy"
+               alt="Modelled temperature anomalies for ECS from 1.5 to 8 K against HadCRUT5, with the best fit at 2.55 K in red following the observations">
+          <figcaption>Model runs across the ECS range against HadCRUT5, with the best fit (ECS = 2.55 K) in red. The grey band is the held-back validation period.</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/ocean-validation.png" width="900" height="500" loading="lazy"
+               alt="The calibrated model against HadCRUT5 from 1850 to 2025, tracking the observed warming through the validation period with a slight cool bias">
+          <figcaption>Out-of-sample test: calibrated to 1960, the model tracks the observed warming since, running slightly cool.</figcaption>
+        </figure>
+
+        <h3>From heat to sea level</h3>
+        <p>Warming water expands in proportion to its volume and temperature change, ΔV = βVΔT. The expansion coefficient β depends on temperature, so for the upper ocean we used a linear fit, β<sub>u</sub> = 5×10⁻⁶ T + 1.19×10⁻⁴ per °C, starting from a 13.97 °C mean surface temperature. The deep layer warms only about 1 °C by 2100, so we held its β at the 8 °C value (1.64×10⁻⁴ per °C). Treating Earth as a sphere with the extra volume spread evenly, each layer's expansion converts directly to a rise in sea level.</p>
+
+        <h3>Netherlands exposure map</h3>
+        <p>To show what these numbers mean on the ground, we exported the AHN2 lidar elevation model of the Netherlands from Google Earth Engine at 30 m and used a bathtub approach. Land below each future sea level counts as exposed, compared with our thermal-only estimate and the IPCC AR6 upper likely totals.</p>
+
+        <h2 style="margin-top:40px">Results</h2>
+        <h3>The κ–ECS trade-off</h3>
+        <figure>
+          <img src="../../assets/ocean-rmse-kappa.png" width="800" height="500" loading="lazy"
+               alt="Calibration curves of RMSE against ECS for four diffusivities, each reaching the same minimum RMSE of about 0.12 K at a different ECS">
+          <figcaption>Calibration curves for four diffusivities. Each reaches the same minimum error, at a higher ECS for more mixing.</figcaption>
+        </figure>
+        <p>A more strongly mixed ocean moves more heat below the surface, so it needs a higher ECS to produce the same observed warming. Historical temperatures constrain how fast the surface warms while forcing is rising, not ECS itself, which is why every configuration fits equally well.</p>
+
+        <h3>Projections</h3>
+        <figure>
+          <img src="../../assets/ocean-projections-kappa.png" width="1600" height="900" loading="lazy"
+               alt="Five panels of temperature projections to 2100, one per SSP, each with four diffusivity runs; the runs spread most under SSP1-1.9 and SSP1-2.6 and stay close under SSP5-8.5">
+          <figcaption>Projections to 2100 for each SSP, with each κ paired with its own best-fit ECS.</figcaption>
+        </figure>
+        <p>While forcing keeps rising, every configuration stays in that transient phase and they agree. Once forcing levels off, as under SSP1-1.9, the deep ocean catches up and takes up less heat, and each configuration's own ECS starts to show: high-κ, high-ECS versions keep warming while low-κ versions cool. These differences would keep growing after 2100.</p>
+
+        <h3>Sea-level rise</h3>
+        <p>With κ = 0.5 cm²/s, thermal expansion alone adds about 23 cm by 2100 under SSP5-8.5, relative to 1850. The deep layer supplies slightly more of it than the upper layer (56%), despite warming by only about 1 °C, because of its much larger volume.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th class="num">κ (cm²/s)</th><th class="num">Best-fit ECS</th><th class="num">SSP5-8.5 warming by 2100</th><th class="num">SSP5-8.5 thermal sea-level rise</th><th class="num">Deep-ocean share</th></tr></thead>
+            <tbody>
+              <tr><td class="num">0.2</td><td class="num">2.25 K</td><td class="num">4.92 K</td><td class="num">15.6 cm</td><td class="num">36%</td></tr>
+              <tr><td class="num">0.5</td><td class="num">2.55 K</td><td class="num">4.93 K</td><td class="num">22.7 cm</td><td class="num">56%</td></tr>
+              <tr><td class="num">1.0</td><td class="num">3.15 K</td><td class="num">5.02 K</td><td class="num">32.5 cm</td><td class="num">69%</td></tr>
+              <tr><td class="num">2.0</td><td class="num">4.65 K</td><td class="num">5.18 K</td><td class="num">46.3 cm</td><td class="num">77%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">All four configurations fit the historical record. Surface warming barely changes between them, but thermal sea-level rise roughly triples.</p>
+
+        <h3>What it means for the Netherlands</h3>
+        <figure>
+          <img src="../../assets/ocean-netherlands-exposure.jpg" width="1200" height="1320" loading="lazy" style="max-width:620px"
+               alt="Map of the Netherlands showing land already below sea level in purple and land newly below sea level at 0.20, 0.55, 0.76 and 1.01 m in shades of red, concentrated along the coast, the north and the river deltas">
+          <figcaption>Land newly below sea level for each scenario, from AHN2 lidar elevation. Purple areas are already below sea level, behind dykes.</figcaption>
+        </figure>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Scenario</th><th class="num">Sea-level rise</th><th class="num">Newly exposed land</th></tr></thead>
+            <tbody>
+              <tr><td>This model, SSP5-8.5 (thermal expansion only)</td><td class="num">0.20 m</td><td class="num">839 km²</td></tr>
+              <tr><td>IPCC AR6 SSP1-1.9 (upper likely)</td><td class="num">0.55 m</td><td class="num">2,199 km²</td></tr>
+              <tr><td>IPCC AR6 SSP2-4.5 (upper likely)</td><td class="num">0.76 m</td><td class="num">3,659 km²</td></tr>
+              <tr><td>IPCC AR6 SSP5-8.5 (upper likely)</td><td class="num">1.01 m</td><td class="num">4,400 km²</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin-top:40px">Conclusions</h2>
+        <ul class="plain">
+          <li>Past temperatures cannot separate ocean mixing from climate sensitivity.</li>
+          <li>κ changes surface warming very little under most scenarios, but triples thermal sea-level rise.</li>
+          <li>The deep ocean's share of that rise ranges from 36% to 77%, depending on κ.</li>
+          <li>Constraining future sea-level rise requires observing ocean heat uptake directly.</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Limitations and what I'd do next</h2>
+        <ul class="plain">
+          <li><strong>Ocean:</strong> one global κ for the whole upper 1000 m, and heat moves down by mixing only. In reality κ varies widely with depth and location, and much deep heat uptake happens through circulation such as the AMOC. Adding circulation is the clearest next step.</li>
+          <li><strong>Climate response:</strong> α is constant and the forcings are uncertain, especially aerosols. Both feed directly into the calibrated ECS.</li>
+          <li><strong>Sea level:</strong> thermal expansion only, so these are lower bounds. Adding glacier and ice sheet melt would show the relative weight of each driver under high emissions. The expansion coefficient also ignores salinity and pressure.</li>
+          <li><strong>Map:</strong> no flood defences or tides, so it shows exposure, not flooding.</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Data</h2>
+        <ul class="plain">
+          <li>HadCRUT5 global annual temperature anomalies, and the HadCRUT absolute climatology for the starting surface temperature</li>
+          <li>NASA GISTEMP global annual temperature anomalies (independent check)</li>
+          <li>IPCC AR6 effective radiative forcing time series for each SSP</li>
+          <li>AHN2 Netherlands elevation model (Google Earth Engine), Eurostat GISCO coastline and borders</li>
+        </ul>
+
+        <h2 style="margin-top:40px">Selected references</h2>
+        <ul class="refs">
+          <li>Gregory, J.M. (2000) Vertical heat transports in the ocean and their effect on time-dependent climate change. <em>Climate Dynamics</em>, 16(7), 501–515. <a href="https://doi.org/10.1007/s003820000059">doi:10.1007/s003820000059</a></li>
+          <li>Gregory, J.M. et al. (2024) A new conceptual model of global ocean heat uptake. <em>Climate Dynamics</em>, 62(3), 1669–1713. <a href="https://doi.org/10.1007/s00382-023-06989-z">doi:10.1007/s00382-023-06989-z</a></li>
+          <li>Li, C., von Storch, J.-S. and Marotzke, J. (2012) Deep-ocean heat uptake and equilibrium climate response. <em>Climate Dynamics</em>, 40(5–6), 1071–1086. <a href="https://doi.org/10.1007/s00382-012-1350-z">doi:10.1007/s00382-012-1350-z</a></li>
+          <li>Li, G. et al. (2020) Increasing ocean stratification over the past half-century. <em>Nature Climate Change</em>, 10(12), 1116–1123. <a href="https://doi.org/10.1038/s41558-020-00918-2">doi:10.1038/s41558-020-00918-2</a></li>
+          <li>Liu, M. et al. (2023) The spread of ocean heat uptake efficiency traced to ocean salinity. <em>Geophysical Research Letters</em>, 50(4). <a href="https://doi.org/10.1029/2022gl100171">doi:10.1029/2022gl100171</a></li>
+          <li>Mimura, N. (2013) Sea-level rise caused by climate change and its implications for society. <em>Proceedings of the Japan Academy, Series B</em>, 89(7), 281–301. <a href="https://doi.org/10.2183/pjab.89.281">doi:10.2183/pjab.89.281</a></li>
+          <li>Munk, W.H. (1966) Abyssal recipes. <em>Deep Sea Research and Oceanographic Abstracts</em>, 13(4), 707–730. <a href="https://doi.org/10.1016/0011-7471(66)90602-4">doi:10.1016/0011-7471(66)90602-4</a></li>
+          <li>St. Laurent, L. and Schmitt, R.W. (1999) The contribution of salt fingers to vertical mixing in the North Atlantic Tracer Release Experiment. <em>Journal of Physical Oceanography</em>, 29(7), 1404–1424.</li>
+          <li>Wu, Q. and Gregory, J. (2026) New constraint on future ocean heat uptake revealed by considering model spread of radiative forcing. <em>Geophysical Research Letters</em>, 53(18), e2026GL123530. <a href="https://doi.org/10.1029/2026GL123530">doi:10.1029/2026GL123530</a></li>
+        </ul>
+
+        <p style="margin-top:40px"><a class="btn" href="../">← All projects</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Quinn Leslie</p>
+  </footer>
+</body>
+</html>
